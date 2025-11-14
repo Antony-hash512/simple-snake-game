@@ -1,8 +1,8 @@
 extends ColorRect
 
 const TILE_SIZE = 20
-const SCREEN_WIDTH_TILES = 800 / TILE_SIZE
-const SCREEN_HEIGHT_TILES = 600 / TILE_SIZE
+const SCREEN_WIDTH_TILES = floori(800.0 / TILE_SIZE)
+const SCREEN_HEIGHT_TILES = floori(600.0 / TILE_SIZE)
 
 func _ready():
 	size = Vector2(TILE_SIZE, TILE_SIZE)
