@@ -1,5 +1,6 @@
-import pygame
 import random
+
+import pygame
 
 # --- Globals ---
 # Colors
@@ -84,82 +85,93 @@ def main():
     """Main function for the game."""
     pygame.init()
 
-    # Set the height and width of the screen
     size = [SCREEN_WIDTH, SCREEN_HEIGHT]
     screen = pygame.display.set_mode(size)
-
     pygame.display.set_caption("Snake Game")
 
-    # Create the snake and the food
+    done = False
+    clock = pygame.time.Clock()
+
+    game_over = False
+
     snake = Snake()
     food = Food()
 
-    # Loop until the user clicks the close button.
-    done = False
-
-    # Used to manage how fast the screen updates
-    clock = pygame.time.Clock()
-
-    # -------- Main Program Loop -----------
     while not done:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                done = True
+        if game_over:
+            # --- Game Over Screen ---
+            screen.fill(BLACK)
+            font = pygame.font.Font(None, 50)
+            text = font.render("Game Over", True, WHITE)
+            text_rect = text.get_rect(center=(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 - 50))
+            screen.blit(text, text_rect)
 
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_LEFT:
-                    snake.go_left()
-                if event.key == pygame.K_RIGHT:
-                    snake.go_right()
-                if event.key == pygame.K_UP:
-                    snake.go_up()
-                if event.key == pygame.K_DOWN:
-                    snake.go_down()
+            font = pygame.font.Font(None, 30)
+            text = font.render("Press 'R' to Restart", True, WHITE)
+            text_rect = text.get_rect(center=(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2))
+            screen.blit(text, text_rect)
 
-        # --- Game logic should go here
-        snake.update()
+            pygame.display.flip()
 
-        # Check if the snake has collided with the food
-        if snake.segments[0].colliderect(food.rect):
-            food.respawn()
-            snake.grow()
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    done = True
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_r:
+                        # Reset the game
+                        snake = Snake()
+                        food = Food()
+                        game_over = False
+        else:
+            # --- Main Game Loop ---
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    done = True
 
-        # Check for game over conditions
-        # 1. Snake hits the wall
-        if (
-            snake.segments[0].x < 0
-            or snake.segments[0].x > SCREEN_WIDTH - 20
-            or snake.segments[0].y < 0
-            or snake.segments[0].y > SCREEN_HEIGHT - 20
-        ):
-            done = True
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_LEFT and snake.change_x == 0:
+                        snake.go_left()
+                    if event.key == pygame.K_RIGHT and snake.change_x == 0:
+                        snake.go_right()
+                    if event.key == pygame.K_UP and snake.change_y == 0:
+                        snake.go_up()
+                    if event.key == pygame.K_DOWN and snake.change_y == 0:
+                        snake.go_down()
 
-        # 2. Snake hits itself
-        for segment in snake.segments[1:]:
-            if snake.segments[0].colliderect(segment):
-                done = True
+            snake.update()
 
-        # --- Screen-clearing code goes here
-        screen.fill(BLACK)
+            if snake.segments[0].colliderect(food.rect):
+                food.respawn()
+                snake.grow()
 
-        # --- Drawing code should go here
-        snake.draw(screen)
-        food.draw(screen)
+            if (
+                snake.segments[0].x < 0
+                or snake.segments[0].x > SCREEN_WIDTH - 20
+                or snake.segments[0].y < 0
+                or snake.segments[0].y > SCREEN_HEIGHT - 20
+            ):
+                game_over = True
 
-        # Display the score
-        font = pygame.font.Font(None, 36)
-        text = font.render("Score: " + str(snake.score), True, WHITE)
-        screen.blit(text, [10, 10])
+            for segment in snake.segments[1:]:
+                if snake.segments[0].colliderect(segment):
+                    game_over = True
 
-        # --- Go ahead and update the screen with what we've drawn.
-        pygame.display.flip()
+            screen.fill(BLACK)
+            snake.draw(screen)
+            food.draw(screen)
 
-        # --- Limit to 10 frames per second
+            font = pygame.font.Font(None, 36)
+            text = font.render("Score: " + str(snake.score), True, WHITE)
+            screen.blit(text, [10, 10])
+
+            pygame.display.flip()
+
         clock.tick(10)
 
     pygame.quit()
 
     pygame.quit()
+
 
 if __name__ == "__main__":
     main()
