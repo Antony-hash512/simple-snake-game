@@ -1,0 +1,22 @@
+# Godot-specific ignores
+#
+# This file is formatted for Godot 4.x projects.
+# For Godot 3.x projects, the line should be ".import/" instead of ".godot/".
+
+# Ignore the .godot directory, which stores editor-specific data and cached files.
+# This directory is generated locally and should not be versioned.
+.godot/
+
+# If you're using C# with Godot, you should also ignore the .mono directory.
+.mono/
+
+# Exported project files for different platforms should also be ignored.
+# Add any other export file extensions you might use.
+*.pck
+*.zip
+*.exe
+*.dmg
+*.app
+*.apk
+*.aab
+export_presets.cfg
