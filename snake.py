@@ -50,6 +50,16 @@ class Snake:
 
         x = self.segments[0].x + self.change_x
         y = self.segments[0].y + self.change_y
+
+        if x < 0:
+            x = SCREEN_WIDTH - 20
+        if x > SCREEN_WIDTH - 20:
+            x = 0
+        if y < 0:
+            y = SCREEN_HEIGHT - 20
+        if y > SCREEN_HEIGHT - 20:
+            y = 0
+
         segment = pygame.Rect(x, y, 19, 19)
 
         self.segments.insert(0, segment)
@@ -143,14 +153,6 @@ def main():
             if snake.segments[0].colliderect(food.rect):
                 food.respawn()
                 snake.grow()
-
-            if (
-                snake.segments[0].x < 0
-                or snake.segments[0].x > SCREEN_WIDTH - 20
-                or snake.segments[0].y < 0
-                or snake.segments[0].y > SCREEN_HEIGHT - 20
-            ):
-                game_over = True
 
             for segment in snake.segments[1:]:
                 if snake.segments[0].colliderect(segment):
